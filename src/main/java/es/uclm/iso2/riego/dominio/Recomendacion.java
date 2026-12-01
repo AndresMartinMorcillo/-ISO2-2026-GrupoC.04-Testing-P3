@@ -1,8 +1,5 @@
 package es.uclm.iso2.riego.dominio;
 
-/**
- * Posibles recomendaciones que puede emitir el sistema de riego.
- */
 public enum Recomendacion {
 
     RIEGO_INTENSO("Riego Intenso"),
@@ -23,7 +20,6 @@ public enum Recomendacion {
         return descripcion;
     }
 
-    /** Indica si la recomendación implica aportar agua al cultivo. */
     public boolean implicaRiego() {
         return this == RIEGO_INTENSO || this == RIEGO_LIGERO || this == RIEGO_CRITICO;
     }
