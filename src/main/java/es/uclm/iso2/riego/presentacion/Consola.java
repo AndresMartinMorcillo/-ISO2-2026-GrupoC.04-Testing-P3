@@ -7,10 +7,6 @@ import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.nio.charset.Charset;
 
-/**
- * Implementación de {@link EntradaSalida} sobre flujos de entrada y salida
- * (por defecto, teclado y pantalla).
- */
 public class Consola implements EntradaSalida {
 
     private final BufferedReader entrada;
