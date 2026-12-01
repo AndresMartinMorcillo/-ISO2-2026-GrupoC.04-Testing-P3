@@ -4,14 +4,8 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
-/**
- * Lee y convierte los datos que introduce el usuario. Si un dato no tiene
- * el formato correcto, muestra un error y lo vuelve a pedir.
- */
 public class LectorDatos {
-
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("H:mm");
-
     private final EntradaSalida es;
 
     public LectorDatos(EntradaSalida es) {
@@ -21,7 +15,6 @@ public class LectorDatos {
         this.es = es;
     }
 
-    /** Lee un número decimal (admite "," o "." como separador decimal). */
     public double leerDecimal(String mensaje) throws EntradaFinalizadaException {
         while (true) {
             String linea = leer(mensaje);
@@ -33,7 +26,6 @@ public class LectorDatos {
         }
     }
 
-    /** Lee una respuesta sí/no ("s", "si", "sí", "n", "no"). */
     public boolean leerSiNo(String mensaje) throws EntradaFinalizadaException {
         while (true) {
             String linea = leer(mensaje).toLowerCase();
@@ -48,7 +40,6 @@ public class LectorDatos {
         }
     }
 
-    /** Lee una hora con formato HH:mm. */
     public LocalTime leerHora(String mensaje) throws EntradaFinalizadaException {
         while (true) {
             String linea = leer(mensaje);
