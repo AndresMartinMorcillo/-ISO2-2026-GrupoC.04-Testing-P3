@@ -7,13 +7,7 @@ import es.uclm.iso2.riego.dominio.ServicioRecomendacion;
 
 import java.time.LocalTime;
 
-/**
- * Controlador de la interfaz de línea de comandos. Recibe sus dependencias
- * por constructor, por lo que no está acoplado a la consola real ni a una
- * implementación concreta de las reglas de negocio.
- */
 public class AplicacionRiego {
-
     private final EntradaSalida es;
     private final LectorDatos lector;
     private final ServicioRecomendacion servicio;
@@ -27,7 +21,6 @@ public class AplicacionRiego {
         this.servicio = servicio;
     }
 
-    /** Bucle principal: pide lecturas y muestra recomendaciones hasta que el usuario decida salir. */
     public void ejecutar() {
         es.escribir("=== Sistema de recomendación de riego para invernaderos ===");
         try {
