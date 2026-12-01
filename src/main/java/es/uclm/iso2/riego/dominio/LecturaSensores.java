@@ -2,12 +2,6 @@ package es.uclm.iso2.riego.dominio;
 
 import java.time.LocalTime;
 
-/**
- * Datos de entrada del sistema: una lectura de los sensores del invernadero.
- *
- * Es inmutable y valida todos sus datos en el constructor, de forma que
- * nunca puede existir una lectura en estado inválido.
- */
 public final class LecturaSensores {
 
     public static final double HUMEDAD_MIN = 0.0;
@@ -20,13 +14,6 @@ public final class LecturaSensores {
     private final boolean lluviaPrevista;
     private final LocalTime hora;
 
-    /**
-     * @param humedadSuelo   humedad del suelo en %, en [0, 100]
-     * @param temperatura    temperatura ambiente en ºC, en [-50, 60]
-     * @param lluviaPrevista true si hay previsión de lluvia en las próximas 24 h
-     * @param hora           hora del día de la lectura (no nula)
-     * @throws LecturaInvalidaException si algún dato no es válido
-     */
     public LecturaSensores(double humedadSuelo, double temperatura,
                            boolean lluviaPrevista, LocalTime hora)
             throws LecturaInvalidaException {
