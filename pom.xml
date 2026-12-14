@@ -12,6 +12,15 @@
     <name>ISO2-2026-GrupoC.04-Testing-P3</name>
     <description>Problema 3: recomendaciones de ciclo de riego para invernaderos</description>
 
+    <!-- URLs de relleno: no se publica nada; site:stage solo las usa para enlazar el sitio -->
+    <url>https://example.org/ISO2-2026-GrupoC.04-Testing-P3</url>
+    <distributionManagement>
+        <site>
+            <id>local</id>
+            <url>file:///tmp/ISO2-2026-GrupoC.04-Testing-P3-sitio</url>
+        </site>
+    </distributionManagement>
+
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -20,7 +29,7 @@
     </properties>
 
     <dependencies>
-        <!-- Lo usará la pareja del Paso 3 para implementar los casos de prueba -->
+        <!-- junit-jupiter incluye junit-jupiter-params (@ParameterizedTest, @CsvSource, @CsvFileSource) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -48,6 +57,80 @@
                     </archive>
                 </configuration>
             </plugin>
+
+            <!-- Informes de pruebas (S.04.02) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.6</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-site-plugin</artifactId>
+                <version>3.22.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.16</version>
+                <executions>
+                    <execution>
+                        <id>preparar</id>
+                        <goals><goal>prepare-agent</goal></goals>
+                    </execution>
+                    <execution>
+                        <id>informe</id>
+                        <goals><goal>report</goal></goals>
+                    </execution>
+                    <execution>
+                        <id>comprobar</id>
+                        <goals><goal>check</goal></goals>
+                        <configuration>
+                            <!-- false: solo avisa; true: el build falla si baja del mínimo -->
+                            <haltOnFailure>false</haltOnFailure>
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <!-- 80 % exigido en el enunciado ET.02 para certificar testabilidad -->
+                                            <minimum>0.80</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
+
+    <reporting>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-project-info-reports-plugin</artifactId>
+                <version>3.9.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-report-plugin</artifactId>
+                <version>3.5.6</version>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <reportSets>
+                    <reportSet>
+                        <reports>
+                            <report>report</report>
+                        </reports>
+                    </reportSet>
+                </reportSets>
+            </plugin>
+        </plugins>
+    </reporting>
 </project>
